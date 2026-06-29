@@ -46,6 +46,10 @@ body {
   max-width: 100%;
 }
 
+body.is-loading {
+  overflow: hidden;
+}
+
 #root {
   overflow-x: clip;
   max-width: 100%;

@@ -194,10 +194,10 @@
 
 .hero {
   position: relative;
-  min-height: 620px;
+  min-height: max(820px, 88vh);
   display: flex;
   align-items: center;
-  padding: 150px 0 180px;
+  padding: 160px 0 260px;
   overflow: hidden;
 }
 
@@ -289,11 +289,29 @@
 .hero__buttons {
   display: flex;
   align-items: center;
-  gap: 15px;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
 }
 
 .hero__buttons .btn {
-  padding: 13px 30px;
+  padding: 14px 38px;
+  min-width: 148px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero__buttons .btn-coral {
+  background: #ff7870;
+}
+
+.hero__buttons .btn-coral:hover {
+  background: #ff6a62;
+}
+
+.hero__buttons .btn-white {
+  color: var(--dark-slate);
+  box-shadow: 0 4px 18px rgba(51, 60, 68, 0.12);
 }
 
 /* Feature bar — bridges hero and about */
@@ -1904,8 +1922,8 @@
   }
 
   .hero {
-    min-height: 480px;
-    padding: 100px 0 48px;
+    min-height: max(640px, 78vh);
+    padding: 120px 0 80px;
   }
 
   .about {
@@ -2036,8 +2054,8 @@
   }
 
   .hero {
-    min-height: min(82vh, 560px);
-    padding: 80px 0 56px;
+    min-height: max(600px, 85vh);
+    padding: 96px 0 72px;
     align-items: flex-end;
   }
 
@@ -2077,6 +2095,12 @@
   .hero__buttons {
     flex-wrap: wrap;
     gap: 12px;
+    margin-top: 4px;
+  }
+
+  .hero__buttons .btn {
+    min-width: 130px;
+    padding: 13px 28px;
   }
 
   .hero-card {
@@ -2204,8 +2228,8 @@
   }
 
   .hero {
-    min-height: 500px;
-    padding: 64px 0 44px;
+    min-height: max(540px, 82vh);
+    padding: 72px 0 52px;
   }
 
   .hero__label {
@@ -2225,16 +2249,20 @@
   }
 
   .hero__buttons {
-    flex-direction: column;
+    flex-direction: row;
     align-items: stretch;
     gap: 10px;
   }
 
   .hero__buttons .btn {
-    width: 100%;
+    flex: 1 1 calc(50% - 5px);
+    min-width: 0;
+    width: auto;
     text-align: center;
     justify-content: center;
-    padding: 14px 24px;
+    padding: 14px 20px;
+    font-size: 12px;
+    letter-spacing: 0.6px;
   }
 
   .hero-feature-bar {

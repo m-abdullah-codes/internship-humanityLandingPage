@@ -1,18 +1,23 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../lib/gsapSetup'
+import { usePageReady } from '../hooks/usePageReady'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const HERO_TITLE = 'Being Life Saver For Someone'
 
 function Hero() {
   const containerRef = useRef(null)
+  const isPageReady = usePageReady()
   const reducedMotion = useReducedMotion()
 
   useGSAP(
     () => {
+      if (!isPageReady) return
+
       if (reducedMotion) {
         gsap.set('.hero__content > *', { autoAlpha: 1, y: 0 })
         gsap.set('.hero__title-word > span', { y: 0 })
+        gsap.set('.hero__buttons .btn', { autoAlpha: 1, y: 0, scale: 1 })
         gsap.set('.hero-card', { autoAlpha: 1, y: 0 })
         return
       }
@@ -59,12 +64,13 @@ function Hero() {
           { x: 20, autoAlpha: 0, duration: 0.6 },
           '-=0.45'
         )
-        .from(
+        .fromTo(
           '.hero__buttons .btn',
+          { y: 28, autoAlpha: 0, scale: 0.92 },
           {
-            y: 28,
-            autoAlpha: 0,
-            scale: 0.92,
+            y: 0,
+            autoAlpha: 1,
+            scale: 1,
             duration: 0.65,
             stagger: 0.1,
             ease: 'back.out(1.6)',
@@ -94,7 +100,11 @@ function Hero() {
         },
       })
     },
-    { scope: containerRef, dependencies: [reducedMotion], revertOnUpdate: true }
+    {
+      scope: containerRef,
+      dependencies: [reducedMotion, isPageReady],
+      revertOnUpdate: false,
+    }
   )
 
   const titleWords = HERO_TITLE.split(' ')

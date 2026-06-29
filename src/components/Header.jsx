@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsapSetup'
+import { usePageReady } from '../hooks/usePageReady'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const navLinks = [
@@ -13,6 +14,7 @@ const navLinks = [
 function Header() {
   const headerRef = useRef(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const isPageReady = usePageReady()
   const reducedMotion = useReducedMotion()
 
   useEffect(() => {
@@ -25,7 +27,7 @@ function Header() {
   useGSAP(
     () => {
       const header = headerRef.current
-      if (!header) return
+      if (!header || !isPageReady) return
 
       if (!reducedMotion) {
         gsap.from('.header__logo', {
@@ -61,7 +63,7 @@ function Header() {
         })
       }
     },
-    { scope: headerRef, dependencies: [reducedMotion], revertOnUpdate: true }
+    { scope: headerRef, dependencies: [reducedMotion, isPageReady], revertOnUpdate: true }
   )
 
   const closeMenu = () => setMenuOpen(false)

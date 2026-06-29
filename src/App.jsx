@@ -12,11 +12,13 @@ import News from './components/News'
 import DualCTA from './components/DualCTA'
 import Footer from './components/Footer'
 import SiteAnimations from './components/SiteAnimations'
+import PageLoader from './components/PageLoader'
 import './App.css'
 import './animations.css'
 
 function App() {
   return (
+    <PageLoader>
     <SiteAnimations>
       <TopBar />
       <Header />
@@ -34,6 +36,7 @@ function App() {
       </main>
       <Footer />
     </SiteAnimations>
+    </PageLoader>
   )
 }
 
