@@ -1,0 +1,170 @@
+/* Performance hints for animated elements */
+[data-reveal],
+[data-reveal-child],
+[data-gallery-cell],
+.hero__title-word,
+.hero-card,
+.hero__bg img,
+.volunteer__bg img,
+.gallery__img img {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  [data-reveal-child],
+  [data-gallery-cell] {
+    will-change: auto;
+  }
+}
+
+/* Hero title word mask */
+.hero__title-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+}
+
+.hero__title-word > span {
+  display: inline-block;
+}
+
+/* Progress bars use transform for GPU compositing */
+[data-progress] {
+  transform-origin: left center;
+}
+
+.cause-card__progress-bar,
+.about__progress-bar {
+  width: 100% !important;
+}
+
+/* Header scroll state */
+.header--scrolled {
+  padding: 12px 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 4px 32px rgba(51, 60, 68, 0.08);
+}
+
+/* Gallery image hover lift */
+.gallery__img {
+  position: relative;
+}
+
+.gallery__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(30, 41, 46, 0.45), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gallery__img:hover::after {
+  opacity: 1;
+}
+
+.gallery__img img {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery__img:hover img {
+  transform: scale(1.08);
+}
+
+/* Feature card hover energy */
+.feature-item {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.feature-item:hover {
+  transform: translateY(-6px);
+}
+
+.feature-item__icon img {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feature-item:hover .feature-item__icon img {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+/* Team card reveal wrapper */
+.team-card {
+  overflow: hidden;
+}
+
+.team-card img {
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.team-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Play button pulse */
+.hero-card__play {
+  animation: playPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes playPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(255, 255, 255, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card__play {
+    animation: none;
+  }
+
+  .feature-item:hover,
+  .gallery__img:hover img,
+  .team-card:hover img {
+    transform: none;
+  }
+}
+
+/* CTA button shine */
+.btn-coral,
+.header__donate,
+.volunteer__donate-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-coral::after,
+.header__donate::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+
+.btn-coral:hover::after,
+.header__donate:hover::after {
+  left: 140%;
+}
